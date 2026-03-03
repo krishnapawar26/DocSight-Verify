@@ -1,0 +1,16 @@
+account_holder_name
+account_number
+ifsc_code
+branch_name
+date_of_birth
+mobile_number
+email_address
+opening_balance
+closing_balance
+transaction_date
+transaction_description
+debit_amount
+credit_amount
+statement_period
+bank_name
+bank_logo

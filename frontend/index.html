@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bank Statement Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="center">
+
+  <div class="card">
+    <div class="card-badge">&#9679; OCR Verification Suite</div>
+    <h1>Bank Statement<br>Generator</h1>
+    <p class="card-sub">Generate realistic statements across 10 Indian banks for OCR research &amp; testing.</p>
+
+    <div class="field-group">
+      <label>Account Holder Name</label>
+      <input id="name" placeholder="e.g. Rajesh Kumar Sharma">
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label>Date of Birth</label>
+        <input id="dob" type="date">
+      </div>
+      <div class="field-group">
+        <label>Mobile Number</label>
+        <input id="mobile" placeholder="9876543210" maxlength="10">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Email Address</label>
+      <input id="email" type="email" placeholder="example@gmail.com">
+    </div>
+
+    <div class="field-group">
+      <label>Residential Address</label>
+      <textarea id="address" placeholder="123, Main Street, Koramangala, Bengaluru – 560034, Karnataka"></textarea>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label>Account Type</label>
+        <select id="accountType">
+          <option value="">Select type</option>
+          <option value="Savings Account">Savings Account</option>
+          <option value="Current Account">Current Account</option>
+          <option value="Salary Account">Salary Account</option>
+          <option value="NRI Account">NRI Account</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Branch Name</label>
+        <input id="branch" placeholder="Koramangala, Bengaluru">
+      </div>
+    </div>
+
+    <button onclick="saveAndRedirect()">
+      Generate 10 Bank Statements
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M8 10l-2.5-2.5M8 10l2.5-2.5M2 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <p class="privacy-note">🔒 All data is stored locally in your browser only.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

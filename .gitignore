@@ -1,0 +1,51 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# =====================
+# Virtual Environments
+# =====================
+venv/
+.venv/
+ENV/
+env/
+
+# =====================
+# Datasets (heavy files)
+# =====================
+dataset/images/
+dataset/raw_pdfs/
+dataset/output/
+dataset/annotations/
+
+# =====================
+# OCR / ML generated files
+# =====================
+*.onnx
+*.h5
+*.pt
+*.pb
+*.xml
+
+# =====================
+# Frontend / Editor
+# =====================
+.vscode/
+node_modules/
+
+# =====================
+# Environment variables
+# =====================
+.env
+.env.*
+
+# =====================
+# OS junk
+# =====================
+.DS_Store
+Thumbs.db

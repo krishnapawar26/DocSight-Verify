@@ -1,0 +1,421 @@
+/* =============================================
+   GLOBAL RESET
+   ============================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,'Helvetica Neue',sans-serif;background:#0d0f14;color:#e4e6ef;min-height:100vh;}
+
+/* =============================================
+   INDEX PAGE
+   ============================================= */
+body.center{display:flex;justify-content:center;align-items:flex-start;padding:60px 20px 80px;background:#0d0f14;background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(79,142,247,0.10),transparent);}
+.card{background:#13151c;border:1px solid #1f2333;border-radius:18px;padding:44px 40px;width:100%;max-width:600px;box-shadow:0 24px 64px rgba(0,0,0,0.55);}
+.card-badge{display:inline-block;background:rgba(240,192,64,0.08);border:1px solid rgba(240,192,64,0.25);color:#f0c040;font-size:11px;letter-spacing:0.12em;padding:5px 14px;border-radius:100px;margin-bottom:22px;text-transform:uppercase;}
+.card h1{font-size:38px;font-weight:900;line-height:1.12;color:#fff;margin-bottom:10px;}
+.card-sub{color:#6b7280;font-size:14px;line-height:1.6;margin-bottom:32px;}
+.field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+label{font-size:12px;font-weight:600;color:#9ca3af;letter-spacing:0.04em;text-transform:uppercase;}
+input,textarea,select{background:rgba(255,255,255,0.03);border:1px solid #1f2333;border-radius:9px;color:#e4e6ef;font-size:14px;padding:11px 14px;transition:border-color 0.18s,box-shadow 0.18s;outline:none;width:100%;}
+input::placeholder,textarea::placeholder{color:#343845;}
+input:focus,textarea:focus,select:focus{border-color:#4f8ef7;box-shadow:0 0 0 3px rgba(79,142,247,0.10);}
+textarea{resize:vertical;min-height:72px;}
+select option{background:#1a1d27;}
+button{width:100%;background:#f0c040;color:#0d0f14;border:none;border-radius:10px;font-size:15px;font-weight:700;padding:14px 24px;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform 0.14s,box-shadow 0.14s;}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(240,192,64,0.28);}
+.privacy-note{text-align:center;font-size:12px;color:#4b5563;margin-top:16px;}
+
+/* =============================================
+   FORMS PAGE SHELL
+   ============================================= */
+.top-nav{background:#13151c;border-bottom:1px solid #1f2333;height:60px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.nav-logo{font-size:13px;font-weight:600;color:#e4e6ef;}
+.nav-actions{display:flex;gap:10px;align-items:center;}
+.nav-btn-ghost{background:transparent;border:1px solid #1f2333;color:#6b7280;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s;}
+.nav-btn-ghost:hover{border-color:#e4e6ef;color:#e4e6ef;}
+.nav-btn-primary{background:#f0c040;color:#0d0f14;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all 0.15s;width:auto;margin-top:0;}
+.nav-btn-primary:hover{opacity:0.88;transform:translateY(-1px);}
+.nav-btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.page-header{max-width:960px;margin:0 auto;padding:36px 24px 0;}
+.page-title{font-size:30px;font-weight:900;color:#fff;margin-bottom:4px;}
+.page-sub{font-size:14px;color:#6b7280;}
+.tabs-bar{max-width:960px;margin:22px auto 0;padding:0 24px 18px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #1f2333;}
+.tab-btn{background:transparent;border:1px solid #1f2333;color:#6b7280;font-size:12px;font-weight:600;padding:7px 16px;border-radius:100px;cursor:pointer;transition:all 0.14s;width:auto;margin-top:0;}
+.tab-btn:hover{border-color:#e4e6ef;color:#e4e6ef;}
+.tab-btn.active{background:#f0c040;color:#0d0f14;border-color:#f0c040;}
+.forms-container{max-width:960px;margin:0 auto;padding:28px 24px 80px;}
+.stmt-card{display:none;}.stmt-card.active{display:block;}
+.stmt-toolbar{background:#13151c;border:1px solid #1f2333;border-radius:10px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.stmt-bank-name{font-weight:600;font-size:14px;color:#e4e6ef;}
+.dl-btn{background:rgba(240,192,64,0.08);border:1px solid rgba(240,192,64,0.25);color:#f0c040;font-size:12px;font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;width:auto;margin-top:0;display:inline-flex;align-items:center;gap:6px;transition:all 0.14s;}
+.dl-btn:hover{background:rgba(240,192,64,0.16);}
+.dl-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.stmt-body{background:white;border-radius:4px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.55);}
+
+/* =============================================
+   SHARED STATEMENT INTERNALS
+   ============================================= */
+.stmt{font-size:11.5px;line-height:1.55;color:#111;background:white;}
+.stmt .mono{font-family:'Courier New',monospace;}
+
+/* =============================================
+   ① SBI — COMMONWEALTH BANK FORMAT
+   ============================================= */
+.cw-stmt{padding:28px 32px;}
+.cw-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.cw-topleft{max-width:46%;}
+.cw-bank-name{font-size:19px;color:#1a1a1a;font-weight:400;letter-spacing:-0.01em;}
+.cw-bank-name strong{font-weight:700;}
+.cw-small{font-size:9px;color:#666;margin-top:2px;line-height:1.5;}
+.cw-barcode{font-family:'Courier New',monospace;font-size:9px;letter-spacing:3px;color:#333;margin:14px 0 12px;border-top:1px solid #ccc;padding-top:8px;}
+.cw-cust-block{margin-top:10px;}
+.cw-cust-name{font-size:12px;font-weight:700;color:#111;}
+.cw-cust-addr{font-size:10px;color:#444;line-height:1.6;}
+/* Right side */
+.cw-topright{text-align:right;min-width:270px;}
+.cw-ys{font-size:30px;font-weight:700;color:#e6ac00;font-style:italic;letter-spacing:-0.01em;margin-bottom:12px;}
+.cw-info-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.cw-info-table tr{border-bottom:1px solid #e8e8e8;}
+.cw-sep td{height:10px;border:none;}
+.cw-ik{padding:5px 10px 5px 0;color:#555;white-space:nowrap;font-size:10px;}
+.cw-iv{padding:5px 0;font-weight:600;text-align:right;}
+.cw-bal-val{color:#000;font-size:13px;font-weight:700;}
+/* Divider */
+.cw-divider{border:none;border-top:2px solid #e6ac00;margin:8px 0 14px;}
+/* Product section */
+.cw-product-section{margin-bottom:14px;}
+.cw-product-name{font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:6px;}
+.cw-product-desc{font-size:10px;color:#555;line-height:1.6;margin-bottom:8px;}
+.cw-note-line{font-size:10.5px;line-height:1.6;color:#333;}
+/* Transaction table */
+.cw-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.cw-txn-table th,.cw-txn-table td{padding:5px 8px;border:none;border-bottom:1px solid #e8e8e8;}
+.cw-thead{background:#f5f5f5;}
+.cw-txn-table th{font-weight:700;font-size:10px;color:#333;}
+.cw-date{width:90px;white-space:nowrap;}
+.cw-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.cw-bal{font-weight:700;}
+.cw-desc{max-width:220px;}
+.cw-sub{font-size:9px;color:#888;}
+.cw-opening-row td{background:#fffde7;color:#555;font-style:normal;}
+.cw-footer{font-size:8.5px;color:#888;border-top:2px solid #e6ac00;padding-top:10px;margin-top:16px;display:flex;justify-content:space-between;}
+
+/* =============================================
+   ② CANARA — BANK OF AMERICA FORMAT
+   ============================================= */
+.ba-stmt{padding:28px 32px;}
+.ba-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e0e0e0;}
+.ba-bank-name{font-size:22px;font-weight:700;color:#c0392b;letter-spacing:-0.01em;}
+.ba-bank-addr{font-size:9.5px;color:#555;margin-top:2px;}
+.ba-svc-panel{min-width:260px;text-align:right;}
+.ba-svc-title{font-size:11px;font-weight:600;color:#111;margin-bottom:6px;}
+.ba-svc-row{font-size:9.5px;color:#444;margin-top:4px;display:flex;align-items:center;justify-content:flex-end;gap:6px;}
+.ba-svc-icon{font-size:11px;}
+.ba-cust-block{margin-bottom:18px;}
+.ba-cust-name{font-size:12px;font-weight:600;color:#111;}
+.ba-cust-addr{font-size:10px;color:#444;margin-top:2px;}
+.ba-product-title{font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.ba-product-sub{font-size:10.5px;color:#555;margin-bottom:2px;}
+.ba-holder-name{font-size:12px;font-weight:700;margin-bottom:14px;}
+.ba-section-head{font-size:15px;font-weight:700;color:#c0392b;border-bottom:1px solid #e0e0e0;padding-bottom:4px;margin-bottom:10px;}
+.ba-sum-table{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:14px;}
+.ba-sum-table td{padding:5px 0;border-bottom:1px solid #f0f0f0;}
+.ba-sum-table td:last-child,.ba-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.ba-cr{color:#166534;} .ba-dr{color:#991b1b;} .ba-bold{font-weight:700;}
+.ba-closing-row td{border-top:2px solid #333;padding-top:8px;color:#c0392b;font-weight:700;}
+.ba-tip-box{background:#f8f9fa;border:1px solid #e0e0e0;padding:12px 16px;font-size:10px;line-height:1.7;color:#555;margin-bottom:8px;}
+.ba-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.ba-txn-table th,.ba-txn-table td{border:1px solid #d4d4d4;padding:5px 7px;}
+.ba-txn-table th{background:#f5f5f5;font-size:9.5px;font-weight:700;text-transform:uppercase;}
+.ba-txn-table tbody tr:nth-child(even) td{background:#fafafa;}
+.ba-date{width:88px;white-space:nowrap;} .ba-ref{font-family:'Courier New',monospace;font-size:9px;width:110px;}
+.ba-footer{font-size:8.5px;color:#888;border-top:1px solid #e0e0e0;padding-top:10px;margin-top:14px;}
+
+/* =============================================
+   ③ UNION BANK — TRUIST/BB&T FORMAT
+   ============================================= */
+.bb-stmt{padding:28px 32px;}
+.bb-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.bb-bank-name{font-size:20px;font-weight:700;color:#111;}
+.bb-tagline{font-size:9.5px;color:#666;margin-top:2px;}
+.bb-contact{text-align:right;}
+.bb-contact-head{font-size:13px;font-weight:700;color:#111;margin-bottom:4px;}
+.bb-contact-line{font-size:9.5px;color:#555;margin-top:3px;}
+.bb-red-rule{height:4px;background:#c0392b;margin:8px 0 12px;}
+.bb-consolidated-line{font-size:14px;color:#111;margin-bottom:10px;}
+.bb-digital-box{font-size:9.5px;color:#444;background:#f8f8f8;border:1px solid #e0e0e0;padding:8px 12px;margin-bottom:14px;line-height:1.6;}
+.bb-sum-title{font-size:13px;font-weight:600;color:#111;margin-bottom:6px;}
+.bb-sum-table{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:14px;}
+.bb-sum-table th{background:#c0392b;color:white;padding:6px 10px;border:1px solid #a0302a;font-size:9.5px;text-align:left;}
+.bb-sum-table td{padding:7px 10px;border:1px solid #d0d0d0;}
+.bb-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.bb-mono{font-family:'Courier New',monospace;}
+.bb-cr{color:#166534;} .bb-dr{color:#991b1b;} .bb-bold{font-weight:700;}
+.bb-section-title{font-size:13px;font-weight:700;border-top:2px solid #333;padding-top:10px;margin-bottom:4px;}
+.bb-acct-name{font-size:11px;font-weight:700;margin-bottom:8px;}
+.bb-acct-summary-wrap{margin-bottom:14px;}
+.bb-acct-sum{width:60%;border-collapse:collapse;font-size:10.5px;}
+.bb-acct-sum td{padding:4px 0;border-bottom:1px solid #f0f0f0;}
+.bb-acct-sum td:last-child{text-align:right;font-family:'Courier New',monospace;}
+.bb-newbal-row td{border-top:2px solid #333 !important;font-weight:700;padding-top:6px;}
+.bb-avg-bal{font-size:10px;color:#555;margin-top:8px;text-align:right;}
+.bb-checks-head{font-size:12px;font-weight:600;margin-bottom:6px;}
+.bb-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.bb-txn-table th,.bb-txn-table td{border:1px solid #d4d4d4;padding:5px 7px;}
+.bb-txn-table th{background:#f0f0f0;font-size:9.5px;font-weight:700;text-transform:uppercase;}
+.bb-txn-table tbody tr:nth-child(even) td{background:#fafafa;}
+.bb-date{width:88px;white-space:nowrap;} .bb-chq{width:90px;font-family:'Courier New',monospace;font-size:9.5px;}
+.bb-footer{font-size:8.5px;color:#888;border-top:1px solid #e0e0e0;padding-top:10px;margin-top:14px;}
+
+/* =============================================
+   ④ INDIAN BANK — BNI FORMAT
+   ============================================= */
+.bn-stmt{background:white;}
+.bn-header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:2px solid #e07800;}
+.bn-logo-wrap{display:flex;align-items:center;gap:14px;}
+.bn-logo-icon{width:52px;height:52px;background:#e07800;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:white;flex-shrink:0;}
+.bn-bank-name{font-size:18px;font-weight:700;color:#111;}
+.bn-bank-sub{font-size:9px;color:#888;margin-top:2px;}
+.bn-stmt-of{font-size:15px;font-weight:700;color:#111;text-align:right;}
+.bn-stmt-type{font-size:10px;color:#888;text-align:right;margin-top:3px;}
+/* BNI bordered info grid */
+.bn-info-table{width:100%;border-collapse:collapse;}
+.bn-cell{border:1px solid #ccc;padding:8px 12px;vertical-align:top;}
+.bn-label{font-size:8px;text-transform:uppercase;color:#777;letter-spacing:0.05em;margin-bottom:4px;}
+.bn-val{font-size:11px;font-weight:600;}
+.bn-val.bn-cr{color:#166534;} .bn-val.bn-dr{color:#991b1b;} .bn-bold{font-weight:700;}
+.bn-mono{font-family:'Courier New',monospace;}
+/* Transaction table */
+.bn-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.bn-txn-table th,.bn-txn-table td{border:1px solid #d4d4d4;padding:5px 8px;}
+.bn-txn-table th{background:#1d6fbc;color:white;font-size:9.5px;text-transform:uppercase;font-weight:700;}
+.bn-txn-table tbody tr:nth-child(even) td{background:#f5f9ff;}
+.bn-date{width:80px;white-space:nowrap;} .bn-ref{font-family:'Courier New',monospace;font-size:9px;width:110px;}
+.bn-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.bn-cr{color:#166534;} .bn-dr{color:#991b1b;}
+.bn-footer{font-size:8.5px;color:#888;padding:10px 22px 16px;border-top:1px solid #e0e0e0;}
+
+/* =============================================
+   ⑤ PNB — FIRST CITIZENS BANK FORMAT
+   ============================================= */
+.fc-stmt{padding:28px 32px;}
+.fc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.fc-bank-name{font-size:19px;font-weight:700;color:#7b1113;letter-spacing:-0.01em;}
+.fc-bank-addr{font-size:9.5px;color:#555;margin-top:2px;}
+.fc-stmt-label{font-size:14px;font-weight:700;color:#111;text-align:right;padding-top:4px;}
+.fc-rule{border:none;border-top:1.5px solid #7b1113;margin:8px 0 14px;}
+.fc-meta-row{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:16px;margin-bottom:14px;}
+.fc-meta-line{display:flex;gap:6px;margin-bottom:5px;font-size:10.5px;}
+.fc-mk{color:#555;white-space:nowrap;}
+.fc-mv{font-weight:600;}
+.fc-mono{font-family:'Courier New',monospace;}
+.fc-cust-name{font-size:13px;font-weight:700;}
+.fc-cust-addr{font-size:10px;color:#444;margin-top:3px;line-height:1.6;}
+.fc-bal-line{display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;border-bottom:1px solid #f0f0f0;}
+.fc-cr{color:#166534;} .fc-dr{color:#991b1b;}
+.fc-closing{border-top:2px solid #333 !important;border-bottom:2px solid #333 !important;font-weight:700;color:#7b1113;padding:5px 0 !important;}
+.fc-txn-head{font-size:13px;font-weight:700;margin-bottom:6px;}
+.fc-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.fc-txn-table th,.fc-txn-table td{padding:5px 8px;border:none;border-bottom:1px solid #e0e0e0;}
+.fc-txn-table th{background:white;font-weight:700;font-size:10px;color:#333;border-bottom:2px solid #333;}
+.fc-date{width:85px;white-space:nowrap;}
+.fc-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.fc-bold{font-weight:700;} .fc-cr{color:#166534;} .fc-dr{color:#991b1b;}
+.fc-end-row td{text-align:center;font-style:italic;color:#888;border-bottom:none;}
+.fc-empty td{height:22px;background:#f8f8f8;border-bottom:1px solid #ebebeb !important;}
+.fc-footer{font-size:8.5px;color:#888;border-top:2px solid #7b1113;padding-top:10px;margin-top:6px;}
+
+/* =============================================
+   ⑥ BOB — BBVA FORMAT
+   ============================================= */
+.bv-stmt{padding:28px 32px;font-size:11px;}
+.bv-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.bv-bank-name{font-size:26px;font-weight:700;color:#004a97;letter-spacing:-0.02em;}
+.bv-bank-sub{font-size:9px;color:#777;margin-top:2px;}
+.bv-cust-block{font-size:10.5px;color:#333;line-height:1.7;margin-top:16px;}
+.bv-topright{text-align:right;min-width:280px;}
+.bv-period{font-size:11px;color:#111;font-weight:400;margin-bottom:4px;}
+.bv-acct{font-size:10px;color:#555;margin-bottom:10px;}
+.bv-mono{font-family:'Courier New',monospace;}
+.bv-svc-box{font-size:9.5px;border-collapse:collapse;width:100%;}
+.bv-svc-box td{padding:3px 8px 3px 0;color:#555;}
+.bv-sk{color:#999;white-space:nowrap;padding-right:6px;}
+.bv-sv{font-weight:400;}
+.bv-svc-title{font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:0.07em;color:#111;padding:0 0 5px 0 !important;border-bottom:1px solid #ccc;text-align:left;}
+/* Checking summary */
+.bv-check-sum{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:10px;border:1px solid #ccc;}
+.bv-check-sum th,.bv-check-sum td{border:1px solid #ccc;padding:5px 10px;}
+.bv-sum-head .bv-sum-title-cell{background:#f0f0f0;font-size:11px;font-weight:700;text-align:left;padding:7px 10px;}
+.bv-acct-type{font-weight:400;font-size:9.5px;color:#666;}
+.bv-check-sum thead tr:last-child th{background:#f5f5f5;font-size:9px;font-weight:700;text-transform:uppercase;}
+.bv-end-bal td{background:#f5f5f5;font-weight:700;}
+.bv-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.bv-cr{color:#166534;} .bv-dr{color:#991b1b;} .bv-bold{font-weight:700;}
+.bv-waive-note{font-size:9.5px;color:#444;line-height:1.6;margin:8px 0 12px;background:#f9f9f9;padding:8px;border:1px solid #eee;}
+.bv-section-bar{background:#111;color:white;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:0.05em;margin:12px 0 0;}
+.bv-sec-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.bv-sec-table th,.bv-sec-table td{border:1px solid #ccc;padding:5px 8px;}
+.bv-sec-table th{background:#f5f5f5;font-size:9.5px;font-weight:700;text-transform:uppercase;}
+.bv-date{width:80px;white-space:nowrap;} .bv-desc{max-width:220px;}
+.bv-total-row td{background:#f0f0f0;font-size:10.5px;}
+.bv-footer{font-size:8.5px;color:#888;border-top:1px solid #e0e0e0;padding-top:10px;margin-top:14px;}
+
+/* =============================================
+   ⑦ HDFC — CHASE BANK FORMAT
+   ============================================= */
+.ch-stmt{padding:28px 32px;font-size:11px;}
+.ch-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.ch-bank-name{font-size:28px;font-weight:700;color:#117cc3;letter-spacing:-0.02em;}
+.ch-bank-sub{font-size:9px;color:#777;margin-top:2px;}
+.ch-cust-block{font-size:10.5px;color:#333;line-height:1.7;margin-top:16px;}
+.ch-topright{text-align:right;min-width:280px;}
+.ch-period{font-size:11px;color:#111;margin-bottom:4px;}
+.ch-acct{font-size:10px;color:#555;margin-bottom:10px;}
+.ch-mono{font-family:'Courier New',monospace;}
+.ch-svc-box{font-size:9.5px;border-collapse:collapse;width:100%;}
+.ch-svc-box td{padding:3px 8px 3px 0;}
+.ch-sk{color:#999;white-space:nowrap;padding-right:6px;}
+.ch-svc-title{font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:0.07em;color:#111;padding:0 0 5px 0 !important;border-bottom:1px solid #ccc;text-align:left;}
+.ch-check-sum{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:10px;border:1px solid #999;}
+.ch-check-sum th,.ch-check-sum td{border:1px solid #ccc;padding:5px 10px;}
+.ch-sum-head th{background:#111;color:white;font-size:11px;font-weight:600;text-align:left;padding:7px 10px;}
+.ch-acct-type{font-weight:400;font-size:9.5px;color:rgba(255,255,255,0.75);}
+.ch-check-sum thead tr:last-child th{background:#f0f0f0;font-size:9px;font-weight:700;text-transform:uppercase;}
+.ch-end-bal td{background:#f5f5f5;font-weight:700;}
+.ch-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.ch-bold{font-weight:700;}
+.ch-waive-note{font-size:9.5px;color:#444;line-height:1.6;margin:8px 0 12px;padding:8px;background:#f9f9f9;border:1px solid #eee;}
+.ch-section-bar{background:#111;color:white;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:0.05em;margin:12px 0 0;}
+.ch-sec-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.ch-sec-table th,.ch-sec-table td{border:1px solid #ccc;padding:5px 8px;}
+.ch-sec-table th{background:#f5f5f5;font-size:9.5px;font-weight:700;text-transform:uppercase;}
+.ch-date{width:80px;white-space:nowrap;} .ch-desc{} .ch-sub{font-size:8.5px;color:#888;}
+.ch-total td{background:#f0f0f0;}
+.ch-footer{font-size:8.5px;color:#888;border-top:1px solid #e0e0e0;padding-top:10px;margin-top:14px;}
+
+/* =============================================
+   ⑧ ICICI — ICICI ORIGINAL FORMAT
+   ============================================= */
+.ic-stmt{background:white;}
+.ic-header{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 24px;background:#fafafa;border-bottom:1px solid #e0e0e0;}
+.ic-bank-name{font-size:22px;font-weight:700;color:#f7941d;letter-spacing:-0.01em;}
+.ic-tagline{font-size:9px;color:#777;margin-top:2px;}
+.ic-address{font-size:8.5px;color:#999;margin-top:3px;}
+.ic-header-right{text-align:right;}
+.ic-digital{font-size:9.5px;color:#777;margin-bottom:6px;}
+.ic-stmt-label{font-size:13px;font-weight:700;color:#111;}
+.ic-period-label{font-size:9.5px;color:#666;margin-top:3px;}
+.ic-stripe{height:4px;background:linear-gradient(90deg,#f7941d 50%,#c41e3a 50%);}
+.ic-two-col{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e0e0e0;}
+.ic-panel{padding:14px 20px;border-right:1px solid #e0e0e0;}
+.ic-panel:last-child{border-right:none;}
+.ic-panel-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#f7941d;margin-bottom:8px;border-bottom:1px solid #fde8cc;padding-bottom:5px;}
+.ic-kv{width:100%;border-collapse:collapse;font-size:10.5px;}
+.ic-kv tr{border-bottom:1px solid #f5f5f5;}
+.ick{padding:5px 10px 5px 0;color:#888;font-size:9.5px;white-space:nowrap;}
+.icv{padding:5px 0;font-weight:500;}
+.ic-mono{font-family:'Courier New',monospace;}
+.ic-period-bar{background:#fff5e6;color:#333;font-size:9.5px;padding:7px 20px;border-bottom:1px solid #fde8cc;}
+.ic-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.ic-txn-table th,.ic-txn-table td{border:1px solid #e8e8e8;padding:5px 8px;}
+.ic-txn-table th{background:#f7941d;color:white;font-size:9.5px;font-weight:700;text-transform:uppercase;}
+.ic-txn-table tbody tr:nth-child(even) td{background:#fff8f0;}
+.ic-date{width:88px;white-space:nowrap;} .ic-ref{font-family:'Courier New',monospace;font-size:9px;width:110px;}
+.ic-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.ic-cr{color:#166534;} .ic-dr{color:#991b1b;} .ic-bold{font-weight:700;}
+.ic-closing-box{display:flex;justify-content:space-between;align-items:center;background:#fff5e6;border:1px solid #fde8cc;padding:10px 20px;margin-top:0;}
+.ic-closing-box span{font-size:10.5px;color:#c47a00;}
+.ic-closing-box strong{font-size:15px;font-weight:700;color:#c47a00;font-family:'Courier New',monospace;}
+.ic-footer{font-size:8.5px;color:#888;padding:10px 24px 16px;border-top:1px solid #e8e8e8;}
+
+/* =============================================
+   ⑨ AXIS — BICKSLOW BANK FORMAT
+   ============================================= */
+.bk-stmt{padding:28px 32px;}
+.bk-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #e0e0e0;}
+.bk-stmt-heading{font-size:17px;font-weight:700;color:#111;margin-bottom:6px;}
+.bk-meta-line{font-size:10px;color:#555;margin-top:3px;}
+.bk-mono{font-family:'Courier New',monospace;}
+.bk-cust-block{margin-top:14px;}
+.bk-cust-name{font-size:12px;font-weight:700;}
+.bk-cust-addr{font-size:10px;color:#555;margin-top:2px;}
+.bk-topright{text-align:right;min-width:240px;}
+.bk-bank-logo{font-size:22px;font-weight:900;color:#be1c25;letter-spacing:-0.01em;margin-bottom:3px;}
+.bk-bank-logo span{font-weight:300;color:#333;}
+.bk-bank-tag{font-size:9px;color:#888;margin-bottom:10px;}
+.bk-branch-box{font-size:9.5px;border-collapse:collapse;width:100%;border:1px solid #ccc;}
+.bk-branch-box td{padding:4px 8px;border-bottom:1px solid #e8e8e8;}
+.bk-bb-title{background:#be1c25;color:white;font-weight:700;font-size:9.5px;text-align:center;padding:5px 8px !important;}
+.bk-bk{color:#999;white-space:nowrap;}
+.bk-bv{font-weight:500;}
+.bk-activity-head{background:#1d4ed8;color:white;padding:7px 12px;font-size:11px;font-weight:700;margin-bottom:0;}
+.bk-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.bk-txn-table th,.bk-txn-table td{border:1px solid #d0d0d0;padding:5px 7px;}
+.bk-txn-table th{background:#1d4ed8;color:white;font-size:9.5px;text-transform:uppercase;font-weight:700;}
+.bk-txn-table tbody tr:nth-child(even) td{background:#f0f4ff;}
+.bk-date{width:80px;white-space:nowrap;} .bk-type{width:90px;font-size:10px;}
+.bk-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.bk-cr{color:#166534;} .bk-dr{color:#991b1b;} .bk-bold{font-weight:700;}
+.bk-bfwd td{background:#eff6ff !important;}
+.bk-bfwd-label{font-weight:600;font-size:10.5px;}
+.bk-note{font-size:9px;color:#888;padding:8px 0;border-top:1px dashed #ddd;margin-top:4px;}
+.bk-footer{font-size:8.5px;color:#888;border-top:1px solid #e0e0e0;padding-top:8px;margin-top:4px;}
+
+/* =============================================
+   ⑩ CBI — SUNTRUST FORMAT
+   ============================================= */
+.st-stmt{padding:28px 32px;}
+.st-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.st-sun-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.st-sun-rays{font-size:36px;color:#f97316;line-height:1;}
+.st-bank-name{font-size:18px;font-weight:700;color:#111;}
+.st-bank-name span{font-weight:400;}
+.st-bank-sub{font-size:9px;color:#888;margin-top:2px;}
+.st-cust-block{margin-top:4px;}
+.st-cust-name{font-size:12px;font-weight:700;}
+.st-cust-addr{font-size:10px;color:#444;margin-top:3px;line-height:1.6;}
+.st-topright{min-width:280px;}
+.st-stmt-of{font-size:15px;font-weight:700;color:#111;text-align:right;margin-bottom:10px;}
+.st-info-box{font-size:10px;border-collapse:collapse;width:100%;border:1px solid #f97316;}
+.st-info-box tr{border-bottom:1px solid #fed7aa;}
+.st-info-box tr:last-child{border-bottom:none;}
+.st-ik{padding:5px 10px;color:#666;white-space:nowrap;background:#fff7ed;}
+.st-iv{padding:5px 10px;font-weight:600;text-align:right;background:#fff7ed;}
+.st-mono{font-family:'Courier New',monospace;} .st-bold{font-weight:700;}
+/* Section heads */
+.st-section-head{background:#f97316;color:white;padding:6px 12px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 0;}
+/* Summary table */
+.st-sum-table{width:100%;border-collapse:collapse;font-size:10.5px;border:1px solid #ccc;}
+.st-sum-table th{background:#f97316;color:white;padding:6px 8px;border:1px solid #e86c00;font-size:9.5px;text-align:right;}
+.st-sum-table th:first-child{text-align:left;}
+.st-sum-table td{padding:7px 8px;border:1px solid #e0e0e0;text-align:right;}
+.st-sum-table td:first-child{text-align:left;}
+.st-amt{text-align:right;font-family:'Courier New',monospace;white-space:nowrap;}
+.st-cr{color:#166534;} .st-dr{color:#991b1b;}
+/* Balance detail */
+.st-bal-detail{width:50%;margin-left:auto;border-collapse:collapse;font-size:10.5px;margin-top:6px;}
+.st-bal-detail td{padding:4px 8px;border-bottom:1px solid #f0f0f0;text-align:right;}
+.st-bal-detail td:first-child{text-align:left;color:#555;}
+.st-outstanding td{border-top:2px solid #f97316 !important;font-weight:700;color:#f97316;}
+/* Transaction table */
+.st-txn-table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.st-txn-table th,.st-txn-table td{border:1px solid #e0e0e0;padding:5px 8px;}
+.st-txn-table th{background:#f97316;color:white;font-size:9.5px;font-weight:700;text-transform:uppercase;}
+.st-txn-table tbody tr:nth-child(even) td{background:#fff8f5;}
+.st-date{width:80px;white-space:nowrap;}
+.st-note{font-size:9px;color:#777;font-style:italic;padding:8px 0;border-top:1px dashed #ddd;margin-top:14px;}
+.st-footer{font-size:8.5px;color:#888;border-top:1px solid #e0e0e0;padding-top:8px;margin-top:6px;}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media(max-width:640px){
+  .card{padding:28px 20px;}
+  .field-row{grid-template-columns:1fr;}
+  .top-nav{padding:0 16px;}
+  .page-header,.tabs-bar,.forms-container{padding-left:16px;padding-right:16px;}
+  .cw-top,.ba-top,.bb-top,.ch-top,.bv-top,.bk-top,.st-top{flex-direction:column;gap:14px;}
+  .cw-topright,.ba-svc-panel,.bb-contact,.ch-topright,.bv-topright,.bk-topright,.st-topright{text-align:left;min-width:unset;}
+  .ic-two-col{grid-template-columns:1fr;}
+  .fc-meta-row{grid-template-columns:1fr;}
+  .st-bal-detail{width:100%;}
+}
