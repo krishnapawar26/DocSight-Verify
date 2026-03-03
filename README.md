@@ -1,5 +1,5 @@
 # Bank Statement Generator — Backend Setup Guide
-### College Project: OCR Verification System
+### OCR Verification System
 
 ---
 
